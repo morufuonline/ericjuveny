@@ -1,0 +1,55 @@
+Options -Indexes
+DirectoryIndex index.php our-company.php
+RewriteEngine On
+RewriteBase /ericjuveny/
+#RewriteCond %{HTTPS} off [OR]
+#RewriteCond %{HTTP_HOST} ^ericjuveny.com$ [NC]
+#RewriteRule ^(.*)$ https://www.ericjuveny.com/$1 [R=301,L]
+
+<FilesMatch "\.(htaccess|htpasswd|ini|phps|fla|psd|log|sh)$">
+ Order Allow,Deny
+ Deny from all
+</FilesMatch>
+
+# stop hotlinking and serve alternate content
+# <IfModule mod_rewrite.c>
+#  RewriteEngine on
+#  RewriteCond %{HTTP_REFERER} !^$
+#  RewriteCond %{HTTP_REFERER} !^http://(www\.)?reliancemarket\.com/.*$ [NC]
+#  RewriteRule .*\.(gif|jpg|png)$ - [F,L]
+# </ifModule>
+
+
+#========================================Admin Portal=====================================
+RewriteRule eric2018/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/$ /ericjuveny/eric2018/$1.php?$2=$3&$4=$5&$6=$7&$8=$9 [L]
+RewriteRule eric2018/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/$ /ericjuveny/eric2018/$1.php?$2=$3&$4=$5&$6=$7 [L]
+RewriteRule eric2018/(.*)/(.*)/(.*)/(.*)/(.*)/$ /ericjuveny/eric2018/$1.php?$2=$3&$4=$5 [L]
+RewriteRule eric2018/(.*)/(.*)/(.*)/$ /ericjuveny/eric2018/$1.php?$2=$3 [L]
+
+#========================================Users Portal=====================================
+RewriteRule users/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/$ /ericjuveny/users/$1.php?$2=$3&$4=$5&$6=$7&$8=$9 [L]
+RewriteRule users/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/(.*)/$ /ericjuveny/users/$1.php?$2=$3&$4=$5&$6=$7 [L]
+RewriteRule users/(.*)/(.*)/(.*)/(.*)/(.*)/$ /ericjuveny/users/$1.php?$2=$3&$4=$5 [L]
+RewriteRule users/(.*)/(.*)/(.*)/$ /ericjuveny/users/$1.php?$2=$3 [L]
+
+#========================================Privates=====================================
+RewriteRule privates/(.*)/(.*)/(.*)/(.*)/(.*)/$ /ericjuveny/privates/$1.php?$2=$3&$4=$5 [L]
+RewriteRule privates/(.*)/(.*)/(.*)/$ /ericjuveny/privates/$1.php?$2=$3 [L]
+
+#========================================Categories=====================================
+RewriteRule cat/(.*)/(.*)/(.*)/$ /ericjuveny/privates/items-cat.php?cat_slug=$1&$2=$3 [L]
+RewriteRule cat/(.*)/$ /ericjuveny/privates/items-cat.php?cat_slug=$1 [L]
+
+#========================================Details=====================================
+RewriteRule details/(.*)/(.*)/(.*)/$ /ericjuveny/privates/item-details.php?item_slug=$1&$2=$3 [L]
+
+RewriteCond %{THE_REQUEST} ^[A-Z0-9]{3,}\s([^.]+)\.php [NC]
+RewriteRule ^ %1 [R=301,L]
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*?)/?$ $1.php [NC,L]
+
+# provide a universal error document
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^.*$ /ericjuveny/error.php [L]
